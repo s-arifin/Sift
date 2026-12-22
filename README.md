@@ -1,6 +1,18 @@
 # Sift
 
-An offline Android compressor built with Kotlin and Jetpack Compose. Requires Android 10 or newer.
+Compress videos, photos and PDFs offline on Android. Preview a smaller video with Ultra or compress a whole batch of photos or videos at once.
+
+## [Download Sift 1.2 for Android (APK)](https://github.com/s-arifin/Sift/releases/download/v1.2/Sift-1.2.apk)
+
+**Android 10 or newer** · **4.9 MB**
+
+1. Tap the download link above on your phone or tablet.
+2. Open `Sift-1.2.apk` from Downloads and tap **Install** or **Update**.
+3. Tap **Open** to start using Sift.
+
+If Android asks, allow your browser or file manager to install this APK. You can turn that permission off again after installation.
+
+[Release notes](https://github.com/s-arifin/Sift/releases/tag/v1.2) · [Download source code (ZIP)](https://github.com/s-arifin/Sift/archive/refs/heads/main.zip) · [MIT License](LICENSE)
 
 ## Using Sift
 
@@ -29,16 +41,22 @@ During export, Sift processes files in sequence. It keeps successful copies if y
 
 Compression runs on the device. The app requests no internet permission. Android may offer cloud storage through the system file picker. Sift processes one input at a time. Allow space for a temporary copy and the saved file. Export can run in a foreground service. Killing the process interrupts the job.
 
-## Build
+## Build from source (optional)
 
-Use the Android SDK with platform 36 and JDK 21. Open the project in Android Studio or set ANDROID_HOME and JAVA_HOME and run the wrapper.
+Sift uses Kotlin and Jetpack Compose. To build it yourself, use the Android SDK with platform 36 and JDK 21. Open the project in Android Studio or set ANDROID_HOME and JAVA_HOME and run the wrapper.
 
 ```powershell
 .\gradlew.bat assembleRelease
 .\gradlew.bat lintDebug
 ```
 
-The minified APK is in `app/build/outputs/apk/release/`. This personal build uses the local Android debug signing key with debugging disabled in the release variant. Keep that key if you want to install updates over the existing copy. Configure a private release keystore before public distribution.
+The minified APK is in `app/build/outputs/apk/release/`. The release variant disables debugging and uses the build machine’s local Android debug signing key. A build signed with another key cannot update the existing GitHub APK in place. For your own distribution, configure a dedicated release keystore and keep it private.
+
+## License
+
+Sift’s original code and documentation are available under the [MIT License](LICENSE). You can use, modify, redistribute and sell them, including in commercial products. Keep the copyright and license notice with copies or substantial portions of the software.
+
+Third-party components, including [AndroidX](https://github.com/androidx/androidx), [Media3](https://github.com/androidx/media), [PDFBox-Android](https://github.com/TomRoush/PdfBox-Android) and the [Gradle wrapper](https://github.com/gradle/gradle), retain their own licenses.
 
 ## Device checks
 
